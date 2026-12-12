@@ -1,0 +1,42 @@
+{
+  "expo": {
+    "name": "HimCabs Driver",
+    "slug": "himcabs-driver",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.himcabs.driver",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "HimCabs Driver needs your location to receive nearby ride requests and guide you to passenger pickups.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "HimCabs Driver needs continuous background location to track rides and update passengers when on duty.",
+        "NSLocationAlwaysUsageDescription": "HimCabs Driver tracks your location to route rides even when screen is locked."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#1A1A1A"
+      },
+      "package": "com.himcabs.driver",
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION"
+      ]
+    },
+    "plugins": [
+      "expo-status-bar",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "resizeMode": "contain",
+          "backgroundColor": "#111111"
+        }
+      ]
+    ]
+  }
+}

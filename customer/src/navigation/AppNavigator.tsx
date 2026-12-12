@@ -6,6 +6,15 @@ import HomeScreen from "../screens/HomeScreen";
 import SearchingScreen from "../screens/SearchingScreen";
 import RideTrackingScreen from "../screens/RideTrackingScreen";
 import FullMapScreen from "../screens/FullMapScreen";
+import ProfileScreen from "../screens/ProfileScreen";
+
+export interface BookingDetails {
+  pickupLocation: string;
+  pickupDetails?: string;
+  dropLocation: string;
+  dropDetails?: string;
+  vehicleType: string;
+}
 
 /**
  * Define the navigation routes and their params.
@@ -14,19 +23,12 @@ import FullMapScreen from "../screens/FullMapScreen";
 export type RootStackParamList = {
   Home: undefined;
   FullMap: undefined;
+  Profile: undefined;
   Searching: {
-    booking: {
-      pickupLocation: string;
-      dropLocation: string;
-      vehicleType: string;
-    };
+    booking: BookingDetails;
   };
   RideTracking: {
-    booking: {
-      pickupLocation: string;
-      dropLocation: string;
-      vehicleType: string;
-    };
+    booking: BookingDetails;
     driver?: any;
   };
 };
@@ -45,6 +47,7 @@ export default function AppNavigator() {
       >
         <Stack.Screen name="Home" component={HomeScreen} />
         <Stack.Screen name="FullMap" component={FullMapScreen} />
+        <Stack.Screen name="Profile" component={ProfileScreen} />
         <Stack.Screen name="Searching" component={SearchingScreen} />
         <Stack.Screen name="RideTracking" component={RideTrackingScreen} />
       </Stack.Navigator>

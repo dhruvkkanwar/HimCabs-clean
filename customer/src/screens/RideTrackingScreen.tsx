@@ -47,11 +47,21 @@ export default function RideTrackingScreen() {
 
         <Text style={styles.label}>Pickup</Text>
         <Text style={styles.value}>{pickupLocation}</Text>
+        {booking?.pickupDetails ? (
+          <View style={styles.detailBadge}>
+            <Text style={styles.detailText}>🏠 {booking.pickupDetails}</Text>
+          </View>
+        ) : null}
 
         <View style={styles.divider} />
 
         <Text style={styles.label}>Drop</Text>
         <Text style={styles.value}>{dropLocation}</Text>
+        {booking?.dropDetails ? (
+          <View style={styles.detailBadge}>
+            <Text style={styles.detailText}>🏢 {booking.dropDetails}</Text>
+          </View>
+        ) : null}
       </View>
 
       <TouchableOpacity
@@ -95,7 +105,21 @@ const styles = StyleSheet.create({
   vehicleInfo: { marginTop: 4, color: "#555" },
   rating: { marginTop: 8 },
   label: { fontSize: 12, color: "#888" },
-  value: { fontSize: 16, fontWeight: "500", marginBottom: 10 },
+  value: { fontSize: 16, fontWeight: "500", marginBottom: 6 },
+  detailBadge: {
+    backgroundColor: "#F3F4F6",
+    borderRadius: 8,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    marginBottom: 8,
+    borderLeftWidth: 3,
+    borderLeftColor: "#007AFF",
+  },
+  detailText: {
+    fontSize: 13,
+    color: "#333333",
+    fontWeight: "500",
+  },
   divider: { height: 1, backgroundColor: "#EEE", marginVertical: 12 },
   button: {
     backgroundColor: "#FF3B30",
